@@ -1,45 +1,45 @@
 {
-  "zh-Hans": {
-    "config": {
-      "step": {
-        "user": {
-          "title": "AFU 体脂秤",
-          "description": "输入体脂秤的 MAC 地址及个人参数（用于 BIA 计算）。",
-          "data": {
-            "address": "MAC 地址",
-            "height_cm": "身高 (cm)",
-            "sex": "性别",
-            "age": "年龄"
-          },
-          "data_description": {
-            "address": "例如 D0:5C:00:29:DC:8C",
-            "height_cm": "用于体脂率等 BIA 指标计算",
-            "sex": "male=男, female=女",
-            "age": "用于 BIA 指标计算"
-          }
+  "title": "AFU 体脂秤",
+  "config": {
+    "step": {
+      "user": {
+        "title": "AFU 体脂秤",
+        "description": "输入体脂秤的 MAC 地址及个人参数（用于 BIA 计算）。",
+        "data": {
+          "address": "MAC 地址",
+          "height_cm": "身高 (cm)",
+          "sex": "性别",
+          "age": "年龄"
+        },
+        "data_description": {
+          "address": "例如 D0:5C:00:29:DC:8C",
+          "height_cm": "用于体脂率等 BIA 指标计算",
+          "sex": "男 / 女",
+          "age": "用于 BIA 指标计算"
         }
-      },
-      "error": {
-        "invalid_mac": "MAC 地址格式无效，应为 AA:BB:CC:DD:EE:FF"
       }
+    },
+    "error": {
+      "invalid_mac": "MAC 地址格式无效，应为 AA:BB:CC:DD:EE:FF"
     }
   },
-  "en": {
-    "config": {
-      "step": {
-        "user": {
-          "title": "AFU Body Scale",
-          "description": "Enter the scale's MAC address and personal parameters (for BIA calculation).",
-          "data": {
-            "address": "MAC address",
-            "height_cm": "Height (cm)",
-            "sex": "Sex",
-            "age": "Age"
-          }
+  "options": {
+    "step": {
+      "init": {
+        "title": "AFU 体脂秤选项",
+        "description": "连接参数（保留默认值即可，修改后集成将重载）。",
+        "data": {
+          "reconnect_delay": "充电中断连后的重连间隔（秒，5-60）",
+          "idle_reconnect_delay": "待机无广播时的兜底重连间隔（秒，60-3600）",
+          "fat_calibration": "体脂校准偏移（百分点，-15~15）",
+          "charging_confirm_seconds": "充电确认时长（秒，15-120）"
+        },
+        "data_description": {
+          "reconnect_delay": "默认 10：充电中更快恢复心跳帧流",
+          "idle_reconnect_delay": "默认 600：仅作兜底，正常由密集广播即时唤醒",
+          "fat_calibration": "默认 0：对着设备显示体脂校准，设备比公式低 1.3 则填 -1.3",
+          "charging_confirm_seconds": "默认 30：体重=0 帧流持续此时长才判充电；调小更快显示充电，但小于约 18 秒可能把电池空闲误判为充电"
         }
-      },
-      "error": {
-        "invalid_mac": "Invalid MAC address format, expected AA:BB:CC:DD:EE:FF"
       }
     }
   }

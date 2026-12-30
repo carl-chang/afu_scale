@@ -9,5 +9,5 @@
   "iot_class": "local_push",
   "issue_tracker": "https://github.com/carl-chang/afu_scale/issues",
   "requirements": ["bleak-retry-connector>=3.5.0"],
-  "version": "1.0.0"
+  "version": "1.1.0"
 }

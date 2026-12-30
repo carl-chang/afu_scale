@@ -76,14 +76,6 @@ SENSOR_DEFS: dict[str, dict] = {
         "state_class": SensorStateClass.MEASUREMENT,
         "precision": 2,
     },
-    "battery": {
-        "name": "电量",
-        "unit": "%",
-        "device_class": SensorDeviceClass.BATTERY,
-        "state_class": SensorStateClass.MEASUREMENT,
-        "precision": 0,
-        "category": EntityCategory.DIAGNOSTIC,
-    },
 }
 
 
